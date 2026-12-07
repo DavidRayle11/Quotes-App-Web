@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f1e8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Quotes App</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header><a href="#today" class="brand"><span aria-hidden="true">✦</span> Quotes App</a>
+<nav aria-label="Main"><a href="#today">Today</a><a href="#library">Library</a><a href="#add">Add quote</a><a href="#settings">Settings</a></nav></header>
+<main>
+<p id="status" role="status"></p>
+<section id="today">
+<h1>Today’s quote</h1>
+<article class="feature"><p class="category" id="today-category"></p><blockquote id="today-text"></blockquote><p id="today-source"></p><button id="practice" type="button" hidden>Hide for practice</button></article>
+</section>
+<section id="library" hidden>
+<h1>Your library</h1>
+<div class="filters"><label>Search<input type="search" id="search" placeholder="Words, person, or Bible reference"></label>
+<label>Category<select id="filter"><option value="">All entries</option><option value="verse">Bible verses</option><option value="quote">Quotes</option></select></label></div>
+<p id="count" aria-live="polite"></p><div id="entries"></div>
+</section>
+<section id="add" hidden>
+<h1 id="editor-title">Add a quote</h1>
+<form id="editor">
+<label>Category<select name="kind"><option value="quote">Quote</option><option value="verse">Bible verse</option></select></label>
+<label id="source-label">Person or source<input name="source" maxlength="160" placeholder="e.g. Maya Angelou"></label>
+<label>Text<textarea name="text" rows="6" maxlength="2500" required placeholder="Write or paste the words you want to remember"></textarea></label>
+<button>Save to library</button><a href="#library">Cancel</a>
+</form>
+</section>
+<section id="settings" hidden>
+<h1>Settings</h1>
+<div class="panel"><h2>Morning notification</h2><p>Scheduled for 8:15 a.m. Eastern by default. On iPhone, add this app to your Home Screen and open it there first.</p>
+<button id="enable" disabled>Enable on this phone</button> <button id="disable" class="secondary" disabled>Turn off on this phone</button>
+<p id="push-status"></p><a id="test-link" hidden>Run a test in GitHub Actions</a></div>
+<div class="panel"><h2>Private GitHub library</h2><p>Connect your private data repository to sync quotes across devices and include them in morning notifications. Use a fine-grained token scoped to that repository. This browser stores it locally.</p>
+<form id="connection"><label>Repository<input name="repo" placeholder="username/quotes-data" required autocapitalize="none" spellcheck="false"></label>
+<label>GitHub token<input name="token" type="password" required autocomplete="off"></label>
+<button>Connect</button><button id="disconnect" class="secondary" type="button">Disconnect</button></form><p id="connection-status"></p></div>
+</section>
+</main></body></html>
